@@ -1,0 +1,87 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  NODE_VERSION: "22"
+  OUTPUT_DIR: "out"
+  GH_PAGES_BRANCH: "gh-pages"
+
+default:
+  image: node:${NODE_VERSION}
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - .npm/
+
+.build_rules: &build_rules
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+build:
+  stage: build
+  <<: *build_rules
+  script:
+    - node -v
+    - npm ci --cache .npm --prefer-offline
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
+        export GITHUB_PAGES=true
+      fi
+    - npm run build
+    - test -d "$OUTPUT_DIR"
+    - test -f "$OUTPUT_DIR/index.html"
+    - echo "Static export ready in ./$OUTPUT_DIR"
+  artifacts:
+    paths:
+      - out/
+    expire_in: 1 week
+
+pages_github:
+  stage: deploy
+  image: alpine:3.20
+  needs:
+    - job: build
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  before_script:
+    - apk add --no-cache git
+    - |
+      if [ -z "$GH_PAGES_TOKEN" ]; then
+        echo "Missing required CI/CD variable: GH_PAGES_TOKEN"
+        echo "Create a GitHub token with contents:write access and add it as a masked GitLab CI/CD variable."
+        exit 1
+      fi
+    - |
+      if [ -z "$GH_PAGES_REPO" ]; then
+        export GH_PAGES_REPO="sushantAtakare/react-native-documentation"
+        echo "Using default GH_PAGES_REPO=$GH_PAGES_REPO"
+      fi
+  script:
+    - test -d out
+    - test -f out/index.html
+    - git config --global user.email "gitlab-ci@users.noreply.gitlab.com"
+    - git config --global user.name "GitLab CI"
+    - rm -rf deploy-tmp
+    - git clone --depth 1 --branch "$GH_PAGES_BRANCH" "https://x-access-token:${GH_PAGES_TOKEN}@github.com/${GH_PAGES_REPO}.git" deploy-tmp || (git clone --depth 1 "https://x-access-token:${GH_PAGES_TOKEN}@github.com/${GH_PAGES_REPO}.git" deploy-tmp && cd deploy-tmp && git checkout --orphan "$GH_PAGES_BRANCH" && git rm -rf . || true && cd ..)
+    - find deploy-tmp -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+    - cp -R out/. deploy-tmp/
+    - touch deploy-tmp/.nojekyll
+    - cd deploy-tmp
+    - git add -A
+    - |
+      if git diff --cached --quiet; then
+        echo "No changes to deploy."
+      else
+        git commit -m "Deploy site from GitLab pipeline ${CI_PIPELINE_ID}"
+        git push origin "HEAD:${GH_PAGES_BRANCH}"
+        echo "Deployed to GitHub Pages branch ${GH_PAGES_BRANCH}"
+      fi
+  environment:
+    name: github-pages
+    url: https://sushantAtakare.github.io/react-native-documentation/
