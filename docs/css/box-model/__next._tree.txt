@@ -5,4 +5,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"css/box-model","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"docs","h":96,"c":"$Q2"}]]
-0:{"b":"inxw-UsG-_3in4KprnK0x","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Ekk4WQ3w-jsv5T9qIVslt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
