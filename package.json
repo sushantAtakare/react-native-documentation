@@ -1,0 +1,30 @@
+{
+  "name": "react-native-documentation",
+  "version": "0.1.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sushantAtakare/react-native-documentation.git"
+  },
+  "homepage": "https://sushantAtakare.github.io/react-native-documentation",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:gh-pages": "cross-env GITHUB_PAGES=true next build",
+    "start": "npx serve out",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "cross-env": "^10.1.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3"
+  }
+}
