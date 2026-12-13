@@ -3,7 +3,7 @@
  * Update `githubRepo` only — all GitHub links derive from it.
  * Format: "owner/repository-name" (never a profile-only path).
  */
-const githubRepo = "sushantAtakare/react-native-documentation";
+const githubRepo = "masudfcs1";
 
 export const siteConfig = {
   name: "RN Docs",

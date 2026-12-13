@@ -1,5 +1,8 @@
+import Link from "next/link";
 import CodeViewer from "@/components/CodeViewer";
 import CssVisualExample from "@/components/CssVisualExample";
+import DocDiagram from "@/components/DocDiagram";
+import { slugifyHeading } from "@/lib/docStructure";
 
 export default function DocContent({ blocks = [] }) {
   return (
@@ -8,11 +11,21 @@ export default function DocContent({ blocks = [] }) {
         const key = `${block.type}-${index}`;
 
         if (block.type === "heading") {
-          return <h2 key={key}>{block.text}</h2>;
+          const id = slugifyHeading(block.text);
+          return (
+            <h2 key={key} id={id}>
+              {block.text}
+            </h2>
+          );
         }
 
         if (block.type === "subheading") {
-          return <h3 key={key}>{block.text}</h3>;
+          const id = slugifyHeading(block.text);
+          return (
+            <h3 key={key} id={id}>
+              {block.text}
+            </h3>
+          );
         }
 
         if (block.type === "paragraph") {
@@ -29,11 +42,28 @@ export default function DocContent({ blocks = [] }) {
           );
         }
 
+        if (block.type === "ordered-list") {
+          return (
+            <ol key={key}>
+              {(block.items || []).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          );
+        }
+
         if (block.type === "callout") {
           const tone =
-            block.tone === "warning" ? "nb-note nb-note-warning" : "nb-note nb-note-info";
+            block.tone === "warning"
+              ? "nb-note nb-note-warning"
+              : block.tone === "tip"
+                ? "nb-note nb-note-info"
+                : "nb-note nb-note-info";
           return (
             <div key={key} className={`mb-4 ${tone}`}>
+              {block.title ? (
+                <p className="mb-1 font-extrabold text-foreground">{block.title}</p>
+              ) : null}
               {block.text}
             </div>
           );
@@ -42,12 +72,22 @@ export default function DocContent({ blocks = [] }) {
         if (block.type === "code") {
           return (
             <div key={key} className="mb-5 not-prose">
+              {block.caption ? (
+                <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
+                  {block.caption}
+                </p>
+              ) : null}
               <CodeViewer
                 fileName={block.fileName || "example.js"}
                 language={block.language || "javascript"}
                 code={block.code || ""}
                 copyLabel="Copy"
               />
+              {block.explain ? (
+                <p className="mt-2 text-sm font-medium leading-relaxed text-muted">
+                  {block.explain}
+                </p>
+              ) : null}
             </div>
           );
         }
@@ -80,7 +120,48 @@ export default function DocContent({ blocks = [] }) {
         }
 
         if (block.type === "css-example") {
-          return <CssVisualExample key={key} id={block.id} />;
+          return <CssVisualExample key={key} id={block.id} showMeta={block.showMeta !== false} />;
+        }
+
+        if (block.type === "css-gallery") {
+          return (
+            <div key={key} className="not-prose mb-6 space-y-8">
+              {(block.ids || []).map((id) => (
+                <CssVisualExample key={id} id={id} />
+              ))}
+            </div>
+          );
+        }
+
+        if (block.type === "diagram") {
+          return (
+            <DocDiagram
+              key={key}
+              kind={block.kind}
+              title={block.title}
+              steps={block.steps}
+              nodes={block.nodes}
+              items={block.items}
+              caption={block.caption}
+            />
+          );
+        }
+
+        if (block.type === "related") {
+          return (
+            <div key={key} className="not-prose mb-5">
+              <h2 id="related-topics" className="nb-display mb-3 text-2xl font-bold tracking-tight text-foreground">
+                Related topics
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(block.links || []).map((link) => (
+                  <Link key={link.href} href={link.href} className="nb-btn px-3 py-2 text-xs">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
         }
 
         if (block.type === "qa") {

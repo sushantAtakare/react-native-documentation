@@ -562,6 +562,7 @@ h4,
   margin-bottom: 0.75rem;
   letter-spacing: -0.03em;
   color: var(--foreground);
+  scroll-margin-top: 5.5rem;
 }
 
 .docs-prose h3 {
@@ -571,6 +572,7 @@ h4,
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   color: var(--foreground);
+  scroll-margin-top: 5.5rem;
 }
 
 .docs-prose p {
@@ -588,9 +590,18 @@ h4,
   line-height: 1.75;
 }
 
+.docs-prose ol {
+  list-style: decimal;
+}
+
+.docs-prose ul {
+  list-style: disc;
+}
+
 .docs-prose li {
   margin-bottom: 0.4rem;
 }
+
 
 .docs-prose code {
   font-family: var(--font-code), ui-monospace, monospace;

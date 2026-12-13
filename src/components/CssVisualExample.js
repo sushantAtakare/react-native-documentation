@@ -38,7 +38,14 @@ export default function CssVisualExample({ id, showMeta = true }) {
       ) : null}
 
       <div className="css-example-stage" aria-label={`${example.title} live preview`}>
-        <div className={example.className}>{example.label}</div>
+        {example.innerHtml ? (
+          <div
+            className={example.className}
+            dangerouslySetInnerHTML={{ __html: example.innerHtml }}
+          />
+        ) : (
+          <div className={example.className}>{example.label}</div>
+        )}
       </div>
 
       <div>
