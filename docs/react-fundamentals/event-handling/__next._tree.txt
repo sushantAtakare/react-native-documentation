@@ -1,0 +1,8 @@
+:HL["/react-native-documentation/_next/static/chunks/3j9sj43yir0bu.css","style"]
+:HL["/react-native-documentation/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/react-native-documentation/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/react-native-documentation/_next/static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"c","k":"react-fundamentals/event-handling","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"docs","h":96,"c":"$Q2"}]]
+0:{"b":"inxw-UsG-_3in4KprnK0x","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

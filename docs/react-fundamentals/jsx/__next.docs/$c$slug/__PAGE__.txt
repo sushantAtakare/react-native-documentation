@@ -1,0 +1,85 @@
+1:"$Sreact.fragment"
+2:"/react-native-documentation/_next/static/chunks/2skk883jy9yp9.js"
+3:"/react-native-documentation/_next/static/chunks/3zilyxlwaruf3.js"
+4:"/react-native-documentation/_next/static/chunks/0rqtfk7f8g9gv.js"
+5:I[10494,["$2","$3","$4"],"ThemeProvider"]
+6:I[39692,["$2","$3","$4"],"default"]
+7:I[39756,["$2","$3","$4"],"default"]
+8:I[37457,["$2","$3","$4"],"default"]
+9:I[22016,["$2","$3","$4"],""]
+12:"$Sreact.suspense"
+13:"/react-native-documentation/_next/static/chunks/3j8r3dksxdt-1.js"
+14:I[19659,["$2","$3","$4","$13"],"default"]
+19:"ViewportBoundary"
+1a:I[97367,["$2","$3","$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$2","$3","$4"],"$1b"]
+1d:I[27201,["$2","$3","$4"],"IconMark"]
+:HL["/react-native-documentation/_next/static/chunks/3j9sj43yir0bu.css","style"]
+b:X
+e:X
+e:C
+15:T4e1,import React, { useState } from "react";
+import {
+  Pressable,
+  Text,
+  TextInput,
+  View,
+  StyleSheet,
+  Keyboard,
+} from "react-native";
+
+export function LoginForm({ onSubmit }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  function handleSubmit() {
+    Keyboard.dismiss();
+    onSubmit({ email: email.trim(), password });
+  }
+
+  return (
+    <View style={styles.form}>
+      <TextInput
+        placeholder="Email"
+        autoCapitalize="none"
+        keyboardType="email-address"
+        value={email}
+        onChangeText={setEmail}
+        style={styles.input}
+      />
+      <TextInput
+        placeholder="Password"
+        secureTextEntry
+        value={password}
+        onChangeText={setPassword}
+        style={styles.input}
+      />
+      <Pressable style={styles.button} onPress={handleSubmit}>
+        <Text style={styles.buttonText}>Sign in</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  form: { padding: 16, gap: 12 },
+  input: { borderWidth: 1, borderColor: "#ccc", borderRadius: 8, padding: 12 },
+  button: { backgroundColor: "#111", padding: 14, borderRadius: 8, alignItems: "center" },
+  buttonText: { color: "#fff", fontWeight: "600" },
+});11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$12",null,{"fallback":["$","div",null,{"className":"nb-pad py-10 text-sm text-muted","children":"Loading docs..."}],"children":["$","$L14",null,{"section":{"slug":"react-fundamentals","title":"React Fundamentals","description":"Component model, props, state, and UI patterns that apply to React Native.","pages":[{"slug":"index","title":"Overview","description":"How React thinks about UI: components, data flow, and renders.","keywords":["react","components","declarative"],"content":[{"type":"paragraph","text":"React Native uses React's component model. You describe UI as a function of state and props; React reconciles changes to native views."},{"type":"list","items":["Components are reusable building blocks (screens, buttons, rows).","Props flow down; events flow up via callbacks.","State is local data that triggers re-render when updated.","JSX is syntax sugar for React.createElement."]},{"type":"code","fileName":"HelloApp.js","language":"javascript","code":"import React from \"react\";\nimport { SafeAreaView, Text, StyleSheet } from \"react-native\";\n\nexport default function App() {\n  return (\n    <SafeAreaView style={styles.container}>\n      <Text style={styles.title}>Hello, React Native</Text>\n    </SafeAreaView>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: { flex: 1, justifyContent: \"center\", alignItems: \"center\" },\n  title: { fontSize: 20, fontWeight: \"600\" },\n});"}]},{"slug":"components","title":"Components","description":"Function components, composition, and file structure.","keywords":["function component","composition"],"content":[{"type":"paragraph","text":"Use function components for all new code. Split UI into small components with clear names (ProductCard, EmptyState)."},{"type":"code","fileName":"Composition.js","language":"javascript","code":"import React from \"react\";\nimport { View, Text, StyleSheet } from \"react-native\";\n\nfunction Badge({ label }) {\n  return (\n    <View style={styles.badge}>\n      <Text style={styles.badgeText}>{label}</Text>\n    </View>\n  );\n}\n\nexport function ProductCard({ title, price, tag }) {\n  return (\n    <View style={styles.card}>\n      <Text style={styles.title}>{title}</Text>\n      <Text style={styles.price}>${price}</Text>\n      {tag ? <Badge label={tag} /> : null}\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  card: { padding: 16, borderRadius: 12, backgroundColor: \"#fff\" },\n  title: { fontSize: 16, fontWeight: \"600\" },\n  price: { marginTop: 4, color: \"#444\" },\n  badge: {\n    alignSelf: \"flex-start\",\n    marginTop: 8,\n    paddingHorizontal: 8,\n    paddingVertical: 4,\n    borderRadius: 6,\n    backgroundColor: \"#eef\",\n  },\n  badgeText: { fontSize: 12, color: \"#225\" },\n});"}]},{"slug":"props","title":"Props","description":"Pass data and callbacks into child components.","keywords":["props","readonly","callback"],"content":[{"type":"code","fileName":"PropsFlow.js","language":"javascript","code":"import React from \"react\";\nimport { Pressable, Text, View, StyleSheet } from \"react-native\";\n\nexport function Counter({ value, onIncrement, step = 1 }) {\n  return (\n    <View style={styles.row}>\n      <Text style={styles.value}>{value}</Text>\n      <Pressable style={styles.button} onPress={() => onIncrement(step)}>\n        <Text style={styles.buttonText}>+{step}</Text>\n      </Pressable>\n    </View>\n  );\n}\n\n// Parent\nexport function SettingsScreen() {\n  const [count, setCount] = React.useState(0);\n  return (\n    <Counter\n      value={count}\n      step={5}\n      onIncrement={(amount) => setCount((c) => c + amount)}\n    />\n  );\n}\n\nconst styles = StyleSheet.create({\n  row: { flexDirection: \"row\", alignItems: \"center\", gap: 12 },\n  value: { fontSize: 24, minWidth: 40 },\n  button: { paddingHorizontal: 16, paddingVertical: 10, backgroundColor: \"#111\" },\n  buttonText: { color: \"#fff\", fontWeight: \"600\" },\n});"},{"type":"callout","tone":"info","text":"Props are read-only. If a child needs to change data, lift state to the parent and pass a setter callback."}]},{"slug":"state","title":"State","description":"Local UI state with useState and update patterns.","keywords":["useState","re-render","functional update"],"content":[{"type":"code","fileName":"StateToggle.js","language":"javascript","code":"import React, { useState } from \"react\";\nimport { Pressable, Text, View, StyleSheet } from \"react-native\";\n\nexport function VisibilityPanel() {\n  const [visible, setVisible] = useState(true);\n  const [likes, setLikes] = useState(0);\n\n  return (\n    <View style={styles.container}>\n      {visible ? <Text style={styles.body}>Content block</Text> : null}\n      <Pressable onPress={() => setVisible((v) => !v)}>\n        <Text>{visible ? \"Hide\" : \"Show\"}</Text>\n      </Pressable>\n      <Pressable onPress={() => setLikes((n) => n + 1)}>\n        <Text>Likes: {likes}</Text>\n      </Pressable>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: { padding: 16, gap: 12 },\n  body: { fontSize: 16 },\n});"},{"type":"callout","tone":"warning","text":"Never mutate state directly (e.g. items.push). Create new arrays/objects so React detects the change."}]},{"slug":"jsx","title":"JSX","description":"Expressions, fragments, and React Native primitives.","keywords":["jsx","View","Text"],"content":[{"type":"list","items":["Wrap multiple siblings in a parent View or React.Fragment.","All text must live inside <Text> in React Native.","Use curly braces for JavaScript expressions.","style accepts objects or arrays for conditional styles."]},{"type":"code","fileName":"JsxPatterns.js","language":"javascript","code":"import React from \"react\";\nimport { View, Text, StyleSheet } from \"react-native\";\n\nexport function StatusRow({ status, count }) {\n  const color =\n    status === \"error\" ? \"#b00020\" : status === \"ok\" ? \"#1b5e20\" : \"#666\";\n\n  return (\n  <>\n    <View style={styles.row}>\n      <View style={[styles.dot, { backgroundColor: color }]} />\n      <Text style={styles.label}>\n        {status.toUpperCase()} ({count})\n      </Text>\n    </View>\n  </>\n  );\n}\n\nconst styles = StyleSheet.create({\n  row: { flexDirection: \"row\", alignItems: \"center\", gap: 8 },\n  dot: { width: 10, height: 10, borderRadius: 5 },\n  label: { fontSize: 14 },\n});"}]},{"slug":"event-handling","title":"Event handling","description":"Press, change, and submit handlers in React Native.","keywords":["onPress","onChangeText","synthetic event"],"content":[{"type":"code","fileName":"Events.js","language":"javascript","code":"$15"}]},{"slug":"conditional-rendering","title":"Conditional rendering","description":"Show loading, empty, and error UI without nested spaghetti.","keywords":["conditional","ternary","short-circuit"],"content":[{"type":"code","fileName":"ConditionalUI.js","language":"javascript","code":"import React from \"react\";\nimport { ActivityIndicator, Text, View, StyleSheet } from \"react-native\";\n\nexport function Feed({ loading, error, items }) {\n  if (loading) {\n    return (\n      <View style={styles.center}>\n        <ActivityIndicator size=\"large\" />\n      </View>\n    );\n  }\n\n  if (error) {\n    return (\n      <View style={styles.center}>\n        <Text style={styles.error}>{error}</Text>\n      </View>\n    );\n  }\n\n  if (!items.length) {\n    return (\n      <View style={styles.center}>\n        <Text>No posts yet.</Text>\n      </View>\n    );\n  }\n\n  return (\n    <View style={styles.list}>\n      {items.map((item) => (\n        <Text key={item.id} style={styles.row}>{item.title}</Text>\n      ))}\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  center: { flex: 1, justifyContent: \"center\", alignItems: \"center\", padding: 24 },\n  error: { color: \"#b00020\" },\n  list: { padding: 16, gap: 8 },\n  row: { fontSize: 16 },\n});"},{"type":"callout","tone":"info","text":"Early returns for loading/error keep the happy path readable. Use && only when the left side is boolean."}]}]},"page":"$11:0:1:d:r:props:children:0:props:children:props:section:pages:4"}]}],["$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$b"}}]]
+f:[["children",{"s":{"n":"slug","t":"c","k":"react-fundamentals/jsx","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@10","v":"$e","s":"$b"},"c":"$Q11"}]]
+c:[["children",{"s":"docs","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/react-native-documentation/_next/static/chunks/3j9sj43yir0bu.css","precedence":"next"}],["$","script","script-0",{"src":"/react-native-documentation/_next/static/chunks/2skk883jy9yp9.js","async":true}],["$","script","script-1",{"src":"/react-native-documentation/_next/static/chunks/3zilyxlwaruf3.js","async":true}],["$","script","script-2",{"src":"/react-native-documentation/_next/static/chunks/0rqtfk7f8g9gv.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"Tr82QG_variable wIglmW_variable o3U4mq_variable h-full antialiased","data-scroll-behavior":"smooth","children":["$","body",null,{"className":"nb-page flex min-h-full flex-col","children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var k='rn-docs-theme';var t=localStorage.getItem(k);var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var root=document.documentElement;root.classList.toggle('dark',d);root.style.colorScheme=d?'dark':'light';root.dataset.theme=d?'dark':'light';}catch(e){}})();"}}],["$","$L5",null,{"children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[["$","div",null,{"className":"nb-pad mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center text-center","children":[["$","span",null,{"className":"nb-badge mb-4 bg-accent-orange","children":"404"}],["$","div",null,{"className":"nb-card w-full p-8","children":[["$","h1",null,{"className":"nb-display text-3xl font-bold tracking-tight text-foreground","children":"Page not found"}],["$","p",null,{"className":"mt-3 text-sm font-medium text-muted","children":"The page you requested is not in RN Docs. Try Practical Examples or search with Ctrl + K."}],["$","div",null,{"className":"mt-6 flex flex-wrap justify-center gap-3","children":[["$","$L9",null,{"href":"/examples","className":"nb-btn nb-btn-primary px-4 py-2 text-sm","children":"Practical Examples"}],["$","$L9",null,{"href":"/","className":"nb-btn nb-btn-cyan px-4 py-2 text-sm","children":"Home"}]]}]]}]]}],[]]}]}]}]]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"JSX · RN Docs"}],["$","meta","1",{"name":"description","content":"Expressions, fragments, and React Native primitives."}],["$","meta","2",{"property":"og:title","content":"RN Docs — React Native Developer Documentation"}],["$","meta","3",{"property":"og:description","content":"React Native developer documentation: components, hooks, APIs, React, JavaScript, CSS, and practical references."}],["$","meta","4",{"property":"og:site_name","content":"RN Docs"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"RN Docs — React Native Developer Documentation"}],["$","meta","8",{"name":"twitter:description","content":"React Native developer documentation: components, hooks, APIs, React, JavaScript, CSS, and practical references."}],["$","link","9",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","10",{"rel":"apple-touch-icon","href":"/icon.jpg"}],["$","$L1d","11",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$b"}},"u":"$@1f","b":"inxw-UsG-_3in4KprnK0x"}
+20:I[97367,["$2","$3","$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/react-native-documentation/_next/static/chunks/3j8r3dksxdt-1.js","async":true}]
+17:["$","$L20",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+b:300
+21:null
+1f:true
+b:C
+10:"$undefined"
+d:"$undefined"
+a:"$undefined"
+1e:"$undefined"
+18:"$undefined"

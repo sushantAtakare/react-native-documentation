@@ -1,0 +1,238 @@
+1:"$Sreact.fragment"
+2:"/react-native-documentation/_next/static/chunks/2skk883jy9yp9.js"
+3:"/react-native-documentation/_next/static/chunks/3zilyxlwaruf3.js"
+4:"/react-native-documentation/_next/static/chunks/0rqtfk7f8g9gv.js"
+5:I[10494,["$2","$3","$4"],"ThemeProvider"]
+6:I[39692,["$2","$3","$4"],"default"]
+7:I[39756,["$2","$3","$4"],"default"]
+8:I[37457,["$2","$3","$4"],"default"]
+9:I[22016,["$2","$3","$4"],""]
+e:"$Sreact.suspense"
+10:I[97367,["$2","$3","$4"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2","$3","$4"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2","$3","$4"],"$15"]
+18:I[68027,["$2","$3","$4"],"default",1]
+:HL["/react-native-documentation/_next/static/chunks/3j9sj43yir0bu.css","style"]
+:HL["/react-native-documentation/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/react-native-documentation/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/react-native-documentation/_next/static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+b:X
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$e",null,{"fallback":["$","div",null,{"className":"nb-pad py-10 text-sm text-muted","children":"Loading example..."}],"children":"$Lf"}],[["$","script","script-0",{"src":"/react-native-documentation/_next/static/chunks/276yed186lmdm.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":{"n":"slug","t":"d","k":"form-validation","s":[]},"h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qd"}]]
+a:[["children",{"s":"examples","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
+0:{"P":null,"c":["","examples","form-validation",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/react-native-documentation/_next/static/chunks/3j9sj43yir0bu.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/react-native-documentation/_next/static/chunks/2skk883jy9yp9.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/react-native-documentation/_next/static/chunks/3zilyxlwaruf3.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/react-native-documentation/_next/static/chunks/0rqtfk7f8g9gv.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"Tr82QG_variable wIglmW_variable o3U4mq_variable h-full antialiased","data-scroll-behavior":"smooth","children":["$","body",null,{"className":"nb-page flex min-h-full flex-col","children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var k='rn-docs-theme';var t=localStorage.getItem(k);var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var root=document.documentElement;root.classList.toggle('dark',d);root.style.colorScheme=d?'dark':'light';root.dataset.theme=d?'dark':'light';}catch(e){}})();"}}],["$","$L5",null,{"children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"nb-pad mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center text-center","children":[["$","span",null,{"className":"nb-badge mb-4 bg-accent-orange","children":"404"}],["$","div",null,{"className":"nb-card w-full p-8","children":[["$","h1",null,{"className":"nb-display text-3xl font-bold tracking-tight text-foreground","children":"Page not found"}],["$","p",null,{"className":"mt-3 text-sm font-medium text-muted","children":"The page you requested is not in RN Docs. Try Practical Examples or search with Ctrl + K."}],["$","div",null,{"className":"mt-6 flex flex-wrap justify-center gap-3","children":[["$","$L9",null,{"href":"/examples","className":"nb-btn nb-btn-primary px-4 py-2 text-sm","children":"Practical Examples"}],["$","$L9",null,{"href":"/","className":"nb-btn nb-btn-cyan px-4 py-2 text-sm","children":"Home"}]]}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/react-native-documentation/_next/static/chunks/3j9sj43yir0bu.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"inxw-UsG-_3in4KprnK0x"}
+19:"/react-native-documentation/_next/static/chunks/276yed186lmdm.js"
+1a:I[61695,["$2","$3","$4","$19"],"default"]
+b:C
+1b:T426,export function validateEmail(email) {
+  const trimmed = email.trim();
+  if (!trimmed) {
+    return 'Email is required';
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+    return 'Enter a valid email address';
+  }
+  return '';
+}
+
+export function validatePassword(password) {
+  if (!password) {
+    return 'Password is required';
+  }
+  if (password.length < 8) {
+    return 'Password must be at least 8 characters';
+  }
+  if (!/[A-Z]/.test(password)) {
+    return 'Include at least one uppercase letter';
+  }
+  if (!/[0-9]/.test(password)) {
+    return 'Include at least one number';
+  }
+  return '';
+}
+
+export function validatePhone(phone) {
+  const digits = phone.replace(/\D/g, '');
+  if (!digits) {
+    return 'Phone is required';
+  }
+  if (digits.length < 10 || digits.length > 15) {
+    return 'Enter a valid phone number (10–15 digits)';
+  }
+  return '';
+}
+
+export function validateForm(values) {
+  return {
+    email: validateEmail(values.email),
+    password: validatePassword(values.password),
+    phone: validatePhone(values.phone),
+  };
+}
+1c:T131a,import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import { validateForm } from '../utils/validation';
+
+const initialValues = { email: '', password: '', phone: '' };
+
+export default function FormValidationScreen() {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [submitted, setSubmitted] = useState(null);
+
+  const setField = (key, text) => {
+    setValues((prev) => ({ ...prev, [key]: text }));
+    if (touched[key]) {
+      const nextErrors = validateForm({ ...values, [key]: text });
+      setErrors((prev) => ({ ...prev, [key]: nextErrors[key] }));
+    }
+  };
+
+  const blurField = (key) => {
+    setTouched((prev) => ({ ...prev, [key]: true }));
+    const nextErrors = validateForm(values);
+    setErrors((prev) => ({ ...prev, [key]: nextErrors[key] }));
+  };
+
+  const handleSubmit = () => {
+    const nextErrors = validateForm(values);
+    setErrors(nextErrors);
+    setTouched({ email: true, password: true, phone: true });
+    const hasError = Object.values(nextErrors).some(Boolean);
+    if (hasError) {
+      setSubmitted(null);
+      return;
+    }
+    setSubmitted({
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+    });
+  };
+
+  const handleReset = () => {
+    setValues(initialValues);
+    setErrors({});
+    setTouched({});
+    setSubmitted(null);
+  };
+
+  return (
+    <KeyboardAvoidingView
+      style={styles.flex}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.title}>Sign up</Text>
+        <Text style={styles.label}>Email</Text>
+        <TextInput
+          style={styles.input}
+          value={values.email}
+          onChangeText={(t) => setField('email', t)}
+          onBlur={() => blurField('email')}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          placeholder="you@example.com"
+        />
+        {errors.email ? <Text style={styles.error}>{errors.email}</Text> : null}
+
+        <Text style={styles.label}>Password</Text>
+        <TextInput
+          style={styles.input}
+          value={values.password}
+          onChangeText={(t) => setField('password', t)}
+          onBlur={() => blurField('password')}
+          secureTextEntry
+          placeholder="Min 8 chars, 1 upper, 1 number"
+        />
+        {errors.password ? (
+          <Text style={styles.error}>{errors.password}</Text>
+        ) : null}
+
+        <Text style={styles.label}>Phone</Text>
+        <TextInput
+          style={styles.input}
+          value={values.phone}
+          onChangeText={(t) => setField('phone', t)}
+          onBlur={() => blurField('phone')}
+          keyboardType="phone-pad"
+          placeholder="10–15 digits"
+        />
+        {errors.phone ? <Text style={styles.error}>{errors.phone}</Text> : null}
+
+        <Pressable style={styles.submit} onPress={handleSubmit}>
+          <Text style={styles.submitText}>Submit</Text>
+        </Pressable>
+        <Pressable style={styles.reset} onPress={handleReset}>
+          <Text style={styles.resetText}>Reset</Text>
+        </Pressable>
+
+        {submitted ? (
+          <View style={styles.successCard}>
+            <Text style={styles.successTitle}>Valid submission</Text>
+            <Text style={styles.successLine}>Email: {submitted.email}</Text>
+            <Text style={styles.successLine}>Phone: {submitted.phone}</Text>
+            <Text style={styles.successNote}>Password not shown intentionally.</Text>
+          </View>
+        ) : null}
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  container: { padding: 20, backgroundColor: '#f8fafc', flexGrow: 1 },
+  title: { fontSize: 24, fontWeight: '700', marginBottom: 20 },
+  label: { fontWeight: '600', marginBottom: 6, color: '#334155' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 4,
+    backgroundColor: '#fff',
+  },
+  error: { color: '#dc2626', marginBottom: 12 },
+  submit: {
+    backgroundColor: '#2563eb',
+    padding: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  submitText: { color: '#fff', fontWeight: '600' },
+  reset: {
+    padding: 14,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  resetText: { color: '#64748b', fontWeight: '600' },
+  successCard: {
+    marginTop: 24,
+    backgroundColor: '#ecfdf5',
+    borderWidth: 1,
+    borderColor: '#6ee7b7',
+    borderRadius: 8,
+    padding: 16,
+  },
+  successTitle: { fontWeight: '700', color: '#065f46', marginBottom: 8 },
+  successLine: { color: '#047857' },
+  successNote: { marginTop: 8, fontSize: 12, color: '#059669' },
+});
+f:[["$","$L1a","form-validation",{"assignment":{"slug":"form-validation","title":"Multi-Field Form Validation","shortTitle":"Form Validation","difficulty":"Beginner","estimatedTime":"30–40 min","category":"Forms","tags":["Validation","Forms","Email","Password","Phone"],"description":"Build a signup-style form with email, password, and phone validation, inline errors, blur validation, and submit gating — no API.","overview":"Pure functions in validation.js return error strings. The screen tracks values, touched fields, and shows success only when all validators pass.","prerequisites":["Controlled TextInput","Basic regex"],"packages":[],"setupCommands":["npx @react-native-community/cli@latest init FormValidationApp","cd FormValidationApp"],"folderStructure":"FormValidationApp/\n├── App.js\n└── src/\n    ├── screens/\n    │   └── FormValidationScreen.js\n    └── utils/\n        └── validation.js","requirements":["Email format validation","Password strength rules (length, upper, number)","Phone digit length validation","Show errors on blur after touched","Revalidate on change when field already touched","Block submit when invalid","Success summary without showing password","Reset clears form and errors","Separate validation utility module"],"expectedBehavior":["Empty submit marks all fields and shows errors","Blur on invalid field shows message","Fixing input clears error for that field","Valid submit shows green success card","Reset returns to initial state"],"commonErrors":[{"problem":"Errors never clear while typing","solution":"On change, if touched[field], re-run validateForm for that field."},{"problem":"Phone rejects formatted numbers","solution":"Strip non-digits before length check in validatePhone."}],"notes":["No network layer — focus is client-side validation patterns."],"files":[{"path":"src/utils/validation.js","language":"javascript","code":"$1b"},{"path":"src/screens/FormValidationScreen.js","language":"javascript","code":"$1c"},{"path":"App.js","language":"javascript","code":"import React from 'react';\nimport { StatusBar, SafeAreaView, StyleSheet } from 'react-native';\nimport FormValidationScreen from './src/screens/FormValidationScreen';\n\nexport default function App() {\n  return (\n    <>\n      <StatusBar barStyle=\"dark-content\" />\n      <SafeAreaView style={styles.safe}>\n        <FormValidationScreen />\n      </SafeAreaView>\n    </>\n  );\n}\n\nconst styles = StyleSheet.create({\n  safe: { flex: 1 },\n});\n"}],"steps":[{"id":"create-project","title":"Create project","type":"commands","description":"Initialize app.","commands":["npx @react-native-community/cli@latest init FormValidationApp","cd FormValidationApp"]},{"id":"structure","title":"Folder structure","type":"structure","description":"Utils + screen.","structure":"src/\n  utils/\n    validation.js\n  screens/\n    FormValidationScreen.js\nApp.js"},{"id":"validation","title":"Validation utils","type":"code","description":"Email, password, phone rules.","filePath":"src/utils/validation.js"},{"id":"screen","title":"Form screen","type":"code","description":"Wire inputs to validators.","filePath":"src/screens/FormValidationScreen.js"},{"id":"app","title":"App entry","type":"code","description":"Mount form screen.","filePath":"App.js"},{"id":"run","title":"Run application","type":"commands","description":"Launch app.","commands":["npm start","npm run android","# or npm run ios"]},{"id":"verify","title":"Verify functionality","type":"checklist","description":"Validation checklist.","checklist":["All three validators enforced","Blur shows errors","Submit blocked when invalid","Success card on valid submit","Reset works"]}]}}]]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1d:I[27201,["$2","$3","$4"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Multi-Field Form Validation · RN Docs"}],["$","meta","1",{"name":"description","content":"Build a signup-style form with email, password, and phone validation, inline errors, blur validation, and submit gating — no API."}],["$","meta","2",{"property":"og:title","content":"RN Docs — React Native Developer Documentation"}],["$","meta","3",{"property":"og:description","content":"React Native developer documentation: components, hooks, APIs, React, JavaScript, CSS, and practical references."}],["$","meta","4",{"property":"og:site_name","content":"RN Docs"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"RN Docs — React Native Developer Documentation"}],["$","meta","8",{"name":"twitter:description","content":"React Native developer documentation: components, hooks, APIs, React, JavaScript, CSS, and practical references."}],["$","link","9",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","10",{"rel":"apple-touch-icon","href":"/icon.jpg"}],["$","$L1d","11",{}]]
