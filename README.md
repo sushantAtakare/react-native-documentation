@@ -1,6 +1,6 @@
 ﻿# RN Docs
 
-Practical React Native documentation and implementation guides with complete, copy-pasteable source files.
+React Native developer documentation: components, hooks, APIs, React, JavaScript, CSS, and practical references.
 
 ## Local development
 
@@ -18,7 +18,7 @@ npm run build
 npm start
 ```
 
-Static output is written to `out/`.
+Static output is written to `out/`. GitHub Pages does **not** run `npm start` — it only serves static files.
 
 ## GitHub Pages build
 
@@ -30,6 +30,12 @@ npm run build:gh-pages
 
 This sets `GITHUB_PAGES=true`, enabling `basePath` and `assetPrefix` in `next.config.mjs`.
 
+After a successful build you must have:
+
+- `out/index.html`
+- `out/.nojekyll`
+- `out/_next/` (CSS/JS assets)
+
 Published site URL:
 
 `https://sushantAtakare.github.io/react-native-documentation/`
@@ -38,48 +44,108 @@ Repository:
 
 `https://github.com/sushantAtakare/react-native-documentation`
 
-## GitLab CI/CD to GitHub Pages
+## Why the live URL showed README.md
 
-Pushing to the GitLab `main` branch runs `.gitlab-ci.yml`:
+GitHub Pages was publishing the **`main`** branch (source + README). There was **no `gh-pages` branch** containing `index.html`, so GitHub rendered `README.md` as the site.
 
-1. Install dependencies with `npm ci`
-2. Build the static site with `GITHUB_PAGES=true`
-3. Verify `out/index.html` exists
-4. Deploy `out/` to the GitHub `gh-pages` branch
+Correct setup:
+
+| Piece | Must be |
+| --- | --- |
+| GitHub Pages source | Branch **`gh-pages`**, folder **`/` (root)** |
+| `gh-pages` contents | Built site from `out/` (`index.html`, `_next/`, …) |
+| `main` | Source code only (do not put the site root README as the Pages homepage) |
+
+## GitLab CI/CD → GitHub Pages
+
+Intended flow:
+
+1. Push / merge into **GitLab `main`** (not GitHub alone)
+2. GitLab runs `.gitlab-ci.yml`
+3. `build` job: `npm ci` → `npm run build:gh-pages` → verify `out/index.html`
+4. `pages_github` job: push `out/` to GitHub branch `gh-pages`
+5. GitHub Pages serves that branch
+
+### Important: two remotes
+
+Pushing to **GitHub** does **not** start a GitLab pipeline.
+
+You need the same project on GitLab with:
+
+- Remote pointing at your GitLab project (example):
+
+```bash
+git remote add gitlab https://gitlab.com/<your-group>/react-native-documentation.git
+git push gitlab main
+```
+
+- Or set GitLab as the primary remote you push to for releases.
 
 ### Required GitLab CI/CD variables
 
-In GitLab: **Settings → CI/CD → Variables**
+GitLab → **Settings → CI/CD → Variables**
 
 | Variable | Required | Notes |
 | --- | --- | --- |
-| `GH_PAGES_TOKEN` | Yes | GitHub token with permission to push to `gh-pages`. Mask and protect it. |
+| `GH_PAGES_TOKEN` | **Yes** | GitHub PAT with permission to push to this repo (`contents: write`). Mask + protect. |
 | `GH_PAGES_REPO` | Optional | Defaults to `sushantAtakare/react-native-documentation` |
 
-Never commit tokens to the repository.
+Never commit tokens.
 
-### GitHub Pages settings
+### GitHub Pages settings (required once)
 
-1. Open the GitHub repository **Settings → Pages**
-2. Set **Source** to **Deploy from a branch**
-3. Choose branch `gh-pages`
-4. Choose folder `/ (root)`
+1. Open [repository Settings → Pages](https://github.com/sushantAtakare/react-native-documentation/settings/pages)
+2. **Source**: Deploy from a branch
+3. **Branch**: `gh-pages`
+4. **Folder**: `/ (root)`
 5. Save
 
-### Day-to-day workflow
+Until this points at `gh-pages` with a real `index.html`, the public URL will keep showing README or a 404.
 
-1. Commit changes locally
-2. Push to GitLab `main`
-3. Open GitLab → **CI/CD → Pipelines** and confirm `build` then `pages_github` succeed
-4. Refresh the GitHub Pages URL after the deploy job finishes
+### First deployment checklist
+
+1. Confirm GitLab has the latest source on `main` (including `.gitlab-ci.yml`).
+2. Add `GH_PAGES_TOKEN` in GitLab CI/CD variables.
+3. Push or re-run the pipeline on GitLab `main`.
+4. Open GitLab → **CI/CD → Pipelines** → confirm `build` then `pages_github` are green.
+5. On GitHub, confirm branch `gh-pages` exists and contains `index.html` (not only README).
+6. Set Pages source to `gh-pages` / root (step above).
+7. Hard-refresh `https://sushantAtakare.github.io/react-native-documentation/`
+
+### Manual one-time deploy (optional, without GitLab)
+
+If GitLab is not connected yet, from a machine with GitHub push access:
+
+```bash
+npm run build:gh-pages
+# then publish the contents of out/ to the gh-pages branch
+```
+
+Example using a temporary orphan branch (run from repo root after build):
+
+```bash
+git checkout --orphan gh-pages-deploy
+git rm -rf .
+# copy generated site (PowerShell: Copy-Item -Recurse out\* .)
+cp -R out/. .
+touch .nojekyll
+git add -A
+git commit -m "Deploy static site to GitHub Pages"
+git push -u origin HEAD:gh-pages --force
+git checkout main
+```
+
+Then set GitHub Pages to `gh-pages` / root.
 
 ### Troubleshooting
 
-- **Build fails**: open the `build` job log; fix compile errors and push again
-- **Deploy fails with missing token**: add/update `GH_PAGES_TOKEN`
-- **404 after deploy**: confirm Pages source is `gh-pages` / root and wait a few minutes for propagation
-- **CSS/JS missing on Pages**: ensure the pipeline used `GITHUB_PAGES=true` so `basePath` matches the repo subpath
-- **Stale site**: confirm the `pages_github` job pushed a new commit to `gh-pages`
+| Symptom | Cause / fix |
+| --- | --- |
+| Site shows README | Pages is on `main`, or `gh-pages` has no `index.html` |
+| Deploy job fails “Missing GH_PAGES_TOKEN” | Add the GitLab variable |
+| Pipeline never runs | You pushed to GitHub only — push to **GitLab** `main` |
+| CSS/JS 404 | Build without `GITHUB_PAGES=true` — use `npm run build:gh-pages` |
+| 404 after deploy | Wait a few minutes; confirm Pages branch is `gh-pages` |
 
 ## Stack
 

@@ -6,6 +6,8 @@ variables:
   NODE_VERSION: "22"
   OUTPUT_DIR: "out"
   GH_PAGES_BRANCH: "gh-pages"
+  # Override in GitLab CI/CD variables if the GitHub repo path differs.
+  GH_PAGES_REPO_DEFAULT: "sushantAtakare/react-native-documentation"
 
 default:
   image: node:${NODE_VERSION}
@@ -22,6 +24,7 @@ cache:
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
+# Validate static export on MRs and main.
 build:
   stage: build
   <<: *build_rules
@@ -30,17 +33,30 @@ build:
     - npm ci --cache .npm --prefer-offline
     - |
       if [ "$CI_COMMIT_BRANCH" = "main" ]; then
-        export GITHUB_PAGES=true
+        echo "Building GitHub Pages export (basePath=/react-native-documentation)"
+        npm run build:gh-pages
+      else
+        echo "Building plain static export for MR validation"
+        npm run build
       fi
-    - npm run build
     - test -d "$OUTPUT_DIR"
     - test -f "$OUTPUT_DIR/index.html"
-    - echo "Static export ready in ./$OUTPUT_DIR"
+    - test -f "$OUTPUT_DIR/.nojekyll" || touch "$OUTPUT_DIR/.nojekyll"
+    - |
+      echo "=== Static export check ==="
+      ls -la "$OUTPUT_DIR" | head -n 40
+      find "$OUTPUT_DIR" -maxdepth 2 -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" \) | head -n 40
+      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
+        grep -q "/react-native-documentation/" "$OUTPUT_DIR/index.html" \
+          || (echo "ERROR: basePath missing from out/index.html" && exit 1)
+      fi
+      echo "Static export ready in ./$OUTPUT_DIR"
   artifacts:
     paths:
       - out/
     expire_in: 1 week
 
+# Deploy only from main after a successful build. Pushes out/ → GitHub gh-pages.
 pages_github:
   stage: deploy
   image: alpine:3.20
@@ -54,33 +70,54 @@ pages_github:
     - |
       if [ -z "$GH_PAGES_TOKEN" ]; then
         echo "Missing required CI/CD variable: GH_PAGES_TOKEN"
-        echo "Create a GitHub token with contents:write access and add it as a masked GitLab CI/CD variable."
+        echo "Create a GitHub classic PAT (repo scope) or fine-grained token with Contents: Read and write."
+        echo "Add it in GitLab → Settings → CI/CD → Variables as masked + protected."
         exit 1
       fi
     - |
       if [ -z "$GH_PAGES_REPO" ]; then
-        export GH_PAGES_REPO="sushantAtakare/react-native-documentation"
+        export GH_PAGES_REPO="$GH_PAGES_REPO_DEFAULT"
         echo "Using default GH_PAGES_REPO=$GH_PAGES_REPO"
+      else
+        echo "Using GH_PAGES_REPO=$GH_PAGES_REPO"
       fi
   script:
     - test -d out
     - test -f out/index.html
+    - echo "Deploying contents of out/ to github.com/${GH_PAGES_REPO}@${GH_PAGES_BRANCH}"
     - git config --global user.email "gitlab-ci@users.noreply.gitlab.com"
     - git config --global user.name "GitLab CI"
     - rm -rf deploy-tmp
-    - git clone --depth 1 --branch "$GH_PAGES_BRANCH" "https://x-access-token:${GH_PAGES_TOKEN}@github.com/${GH_PAGES_REPO}.git" deploy-tmp || (git clone --depth 1 "https://x-access-token:${GH_PAGES_TOKEN}@github.com/${GH_PAGES_REPO}.git" deploy-tmp && cd deploy-tmp && git checkout --orphan "$GH_PAGES_BRANCH" && git rm -rf . || true && cd ..)
+    - |
+      set -e
+      AUTH_URL="https://x-access-token:${GH_PAGES_TOKEN}@github.com/${GH_PAGES_REPO}.git"
+      if git ls-remote --heads "$AUTH_URL" "$GH_PAGES_BRANCH" | grep -q "$GH_PAGES_BRANCH"; then
+        git clone --depth 1 --branch "$GH_PAGES_BRANCH" "$AUTH_URL" deploy-tmp
+      else
+        echo "Branch $GH_PAGES_BRANCH does not exist yet — creating orphan branch"
+        git clone --depth 1 "$AUTH_URL" deploy-tmp
+        cd deploy-tmp
+        git checkout --orphan "$GH_PAGES_BRANCH"
+        git rm -rf . >/dev/null 2>&1 || true
+        cd ..
+      fi
     - find deploy-tmp -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
     - cp -R out/. deploy-tmp/
     - touch deploy-tmp/.nojekyll
+    - test -f deploy-tmp/index.html
+    - |
+      echo "=== Deploy package ==="
+      ls -la deploy-tmp | head -n 30
     - cd deploy-tmp
     - git add -A
     - |
       if git diff --cached --quiet; then
-        echo "No changes to deploy."
+        echo "No changes to deploy (gh-pages already up to date)."
       else
-        git commit -m "Deploy site from GitLab pipeline ${CI_PIPELINE_ID}"
+        git commit -m "Deploy site from GitLab pipeline ${CI_PIPELINE_ID:-local}"
         git push origin "HEAD:${GH_PAGES_BRANCH}"
-        echo "Deployed to GitHub Pages branch ${GH_PAGES_BRANCH}"
+        echo "Deployed static site to GitHub branch ${GH_PAGES_BRANCH}"
+        echo "Confirm GitHub Settings → Pages → Source = gh-pages / (root)"
       fi
   environment:
     name: github-pages
