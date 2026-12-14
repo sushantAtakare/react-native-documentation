@@ -11,30 +11,38 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Production static build
+## Production static build (GitHub Pages)
+
+`npm run build` writes `out/` with `basePath` `/react-native-documentation` so CSS/JS load on GitHub Pages.
 
 ```bash
 npm run build
-npm start
 ```
 
-Static output is written to `out/`. GitHub Pages does **not** run `npm start` — it only serves static files.
+Confirm `out/index.html` references assets like:
 
-## GitHub Pages build
+`/react-native-documentation/_next/static/chunks/...css`
 
-For project-site hosting under `/react-native-documentation`:
+Deploy:
 
 ```bash
-npm run build:gh-pages
+npm run deploy:gh-pages
 ```
 
-This sets `GITHUB_PAGES=true`, enabling `basePath` and `assetPrefix` in `next.config.mjs`.
+or:
 
-After a successful build you must have:
+```bash
+npx gh-pages -d out -b gh-pages -r https://github.com/sushantAtakare/react-native-documentation.git
+```
 
-- `out/index.html`
-- `out/.nojekyll`
-- `out/_next/` (CSS/JS assets)
+Local `npm run dev` still runs at `http://localhost:3000/` without a base path.
+
+For a root-path static preview only (not for GitHub Pages):
+
+```bash
+npm run build:local
+npm start
+```
 
 Published site URL:
 

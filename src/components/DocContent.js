@@ -1,7 +1,7 @@
-import Link from "next/link";
 import CodeViewer from "@/components/CodeViewer";
 import CssVisualExample from "@/components/CssVisualExample";
 import DocDiagram from "@/components/DocDiagram";
+import HardLink from "@/components/HardLink";
 import { slugifyHeading } from "@/lib/docStructure";
 
 export default function DocContent({ blocks = [] }) {
@@ -155,9 +155,9 @@ export default function DocContent({ blocks = [] }) {
               </h2>
               <div className="flex flex-wrap gap-2">
                 {(block.links || []).map((link) => (
-                  <Link key={link.href} href={link.href} className="nb-btn px-3 py-2 text-xs">
+                  <HardLink key={link.href} href={link.href} className="nb-btn px-3 py-2 text-xs">
                     {link.label}
-                  </Link>
+                  </HardLink>
                 ))}
               </div>
             </div>

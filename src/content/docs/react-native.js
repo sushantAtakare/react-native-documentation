@@ -1343,7 +1343,7 @@ const styles = StyleSheet.create({
         },
         {
           type: "paragraph",
-          text: "Copy this file into src/screens/CreateUserScreen.js. After a successful create, it navigates back to Home with shouldRefresh so the list reloads.",
+          text: "Copy this file into src/screens/CreateUserScreen.js. After a successful create, it calls navigation.goBack(); HomeScreen reloads via useFocusEffect when it regains focus.",
         },
         {
           type: "code",
@@ -1579,7 +1579,7 @@ const styles = StyleSheet.create({
           type: "callout",
           tone: "info",
           title: "Wire-up reminder",
-          text: "Navigate with navigation.navigate('EditUser', { user }) or navigation.navigate('PatchUser', { user }). After success, both screens return to Home with shouldRefresh: true.",
+          text: "Navigate with navigation.navigate('EditUser', { user }) or navigation.navigate('PatchUser', { user }). After success, both screens call navigation.goBack(); HomeScreen reloads via useFocusEffect.",
         },
         {
           type: "related",

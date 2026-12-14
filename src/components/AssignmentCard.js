@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight, Clock3, Files } from "lucide-react";
+import HardLink from "@/components/HardLink";
 
 const difficultyColor = {
   Beginner: "bg-accent-cyan",
@@ -12,7 +12,7 @@ export default function AssignmentCard({ assignment }) {
   const tone = difficultyColor[assignment.difficulty] || "bg-accent-lime";
 
   return (
-    <Link
+    <HardLink
       href={`/examples/${assignment.slug}`}
       className="nb-card nb-card-hover group block p-5"
     >
@@ -47,6 +47,6 @@ export default function AssignmentCard({ assignment }) {
           <ArrowRight className="h-4 w-4" />
         </span>
       </div>
-    </Link>
+    </HardLink>
   );
 }

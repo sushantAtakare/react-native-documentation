@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import HardLink from "@/components/HardLink";
 
 export default function DocsPager({ prev, next }) {
   if (!prev && !next) return null;
@@ -10,7 +10,7 @@ export default function DocsPager({ prev, next }) {
       className="not-prose mt-8 grid gap-3 border-t-2 border-border pt-6 sm:grid-cols-2"
     >
       {prev ? (
-        <Link
+        <HardLink
           href={prev.href}
           className="nb-card nb-card-hover flex items-center gap-3 p-4"
         >
@@ -21,12 +21,12 @@ export default function DocsPager({ prev, next }) {
             </span>
             <span className="text-sm font-bold text-foreground">{prev.title}</span>
           </span>
-        </Link>
+        </HardLink>
       ) : (
         <span />
       )}
       {next ? (
-        <Link
+        <HardLink
           href={next.href}
           className="nb-card nb-card-hover flex items-center justify-end gap-3 p-4 text-right"
         >
@@ -37,7 +37,7 @@ export default function DocsPager({ prev, next }) {
             <span className="text-sm font-bold text-foreground">{next.title}</span>
           </span>
           <ChevronRight className="h-4 w-4 shrink-0" />
-        </Link>
+        </HardLink>
       ) : null}
     </nav>
   );

@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import HardLink from "@/components/HardLink";
 
 export default function Sidebar({ title, items = [], sections = null }) {
   const pathname = usePathname();
@@ -22,7 +22,7 @@ export default function Sidebar({ title, items = [], sections = null }) {
                     pathname === item.href ||
                     pathname.startsWith(`${item.href}/`);
                   return (
-                    <Link
+                    <HardLink
                       key={item.href}
                       href={item.href}
                       className={`nb-sidebar-link ${
@@ -30,7 +30,7 @@ export default function Sidebar({ title, items = [], sections = null }) {
                       }`}
                     >
                       {item.label}
-                    </Link>
+                    </HardLink>
                   );
                 })}
               </div>
@@ -60,7 +60,7 @@ export default function Sidebar({ title, items = [], sections = null }) {
               const active =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
-                <Link
+                <HardLink
                   key={item.href}
                   href={item.href}
                   className={`nb-sidebar-link ${
@@ -68,7 +68,7 @@ export default function Sidebar({ title, items = [], sections = null }) {
                   }`}
                 >
                   {item.label}
-                </Link>
+                </HardLink>
               );
             })}
           </div>

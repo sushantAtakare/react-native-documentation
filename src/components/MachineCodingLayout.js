@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import HardLink from "@/components/HardLink";
 import {
   ChevronLeft,
   ChevronRight,
@@ -98,7 +98,7 @@ export default function MachineCodingLayout({ assignment }) {
           </p>
           <div className="mb-5 space-y-1.5">
             {assignments.map((item) => (
-              <Link
+              <HardLink
                 key={item.slug}
                 href={`/examples/${item.slug}`}
                 className={`nb-sidebar-link ${
@@ -106,7 +106,7 @@ export default function MachineCodingLayout({ assignment }) {
                 }`}
               >
                 {item.shortTitle || item.title}
-              </Link>
+              </HardLink>
             ))}
           </div>
 
@@ -149,7 +149,14 @@ export default function MachineCodingLayout({ assignment }) {
           </button>
           <button
             type="button"
-            onClick={() => router.push("/examples")}
+            onClick={() => {
+              const base = window.location.pathname.startsWith(
+                "/react-native-documentation",
+              )
+                ? "/react-native-documentation"
+                : "";
+              window.location.assign(`${base}/examples/`);
+            }}
             className="nb-btn nb-btn-lime px-3 py-2 text-xs"
           >
             All examples
@@ -350,7 +357,7 @@ export default function MachineCodingLayout({ assignment }) {
             </p>
             <div className="mb-4 space-y-1.5">
               {assignments.map((item) => (
-                <Link
+                <HardLink
                   key={item.slug}
                   href={`/examples/${item.slug}`}
                   onClick={() => setMobileSidebar(false)}
@@ -359,7 +366,7 @@ export default function MachineCodingLayout({ assignment }) {
                   }`}
                 >
                   {item.shortTitle || item.title}
-                </Link>
+                </HardLink>
               ))}
             </div>
             <p className="nb-badge mb-2 bg-accent-cyan">Steps</p>

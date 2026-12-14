@@ -9,8 +9,10 @@
   "homepage": "https://sushantAtakare.github.io/react-native-documentation",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:gh-pages": "cross-env GITHUB_PAGES=true next build && node -e \"require('fs').writeFileSync('out/.nojekyll','')\"",
+    "build": "cross-env GITHUB_PAGES=true next build && node scripts/flatten-rsc-segments.js && node -e \"require('fs').writeFileSync('out/.nojekyll','')\"",
+    "build:local": "cross-env GITHUB_PAGES=false next build && node scripts/flatten-rsc-segments.js",
+    "build:gh-pages": "cross-env GITHUB_PAGES=true next build && node scripts/flatten-rsc-segments.js && node -e \"require('fs').writeFileSync('out/.nojekyll','')\"",
+    "deploy:gh-pages": "npm run build && npx gh-pages -d out -b gh-pages -r https://github.com/sushantAtakare/react-native-documentation.git",
     "start": "npx serve out",
     "lint": "eslint"
   },
