@@ -1,4 +1,4 @@
 :HL["/react-native-documentation/_next/static/chunks/38lehitadu3o6.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"VhM3ODgR-FoaIk2EP6Lfq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"L2r2X92NL07VrA1ob_eFx","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
