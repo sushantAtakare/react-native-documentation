@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight, BookOpen, Layers } from "lucide-react";
+import HardLink from "@/components/HardLink";
 import HomeSearch from "@/components/HomeSearch";
 import { DOC_CATEGORIES } from "@/lib/navigation";
 
@@ -32,19 +32,19 @@ export default function HomePage() {
             <HomeSearch />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
+            <HardLink
               href="/docs/react-native"
               className="nb-btn nb-btn-primary px-5 py-3 text-sm"
             >
               Browse React Native docs
               <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
+            </HardLink>
+            <HardLink
               href="/docs/api-reference"
               className="nb-btn nb-btn-soft px-5 py-3 text-sm"
             >
               API reference
-            </Link>
+            </HardLink>
           </div>
         </div>
       </section>
@@ -62,7 +62,7 @@ export default function HomePage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {DOC_CATEGORIES.map((category) => (
-            <Link
+            <HardLink
               key={category.href}
               href={category.href}
               className={`nb-card nb-card-hover ${category.tone} block p-5`}
@@ -72,7 +72,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm font-medium opacity-85">
                 {category.description}
               </p>
-            </Link>
+            </HardLink>
           ))}
         </div>
       </section>
@@ -90,13 +90,13 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap gap-2">
             {QUICK_LINKS.map((link) => (
-              <Link
+              <HardLink
                 key={link.href}
                 href={link.href}
                 className="nb-btn px-3 py-2 text-xs"
               >
                 {link.label}
-              </Link>
+              </HardLink>
             ))}
           </div>
         </div>
@@ -112,13 +112,13 @@ export default function HomePage() {
             Optional implementation walkthroughs with full copy-paste React Native
             source. Useful after you have the core documentation context.
           </p>
-          <Link
+          <HardLink
             href="/examples"
             className="nb-btn mt-5 inline-flex px-4 py-2.5 text-sm"
           >
             Browse practical examples
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </HardLink>
         </div>
       </section>
     </div>

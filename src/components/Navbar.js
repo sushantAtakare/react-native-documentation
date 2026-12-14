@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { useState } from "react";
+import HardLink from "@/components/HardLink";
 import ThemeToggle from "@/components/ThemeToggle";
 import { MAIN_NAV, getSectionFromPath } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site";
@@ -39,12 +39,12 @@ export default function Navbar({ onOpenSearch }) {
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
 
-        <Link
+        <HardLink
           href="/"
           className="nb-display nb-fill-solid shrink-0 border-2 border-border px-3 py-1.5 text-sm font-bold tracking-tight shadow-[3px_3px_0_var(--border)]"
         >
           RN Docs
-        </Link>
+        </HardLink>
 
         <nav
           className="nb-desktop-nav nb-nav-scroll min-w-0 flex-1 items-center gap-1"
@@ -53,7 +53,7 @@ export default function Navbar({ onOpenSearch }) {
           {MAIN_NAV.map((item) => {
             const active = activeSection === item.section;
             return (
-              <Link
+              <HardLink
                 key={item.href}
                 href={item.href}
                 className={`nb-nav-link shrink-0 whitespace-nowrap ${
@@ -61,7 +61,7 @@ export default function Navbar({ onOpenSearch }) {
                 }`}
               >
                 {item.label}
-              </Link>
+              </HardLink>
             );
           })}
         </nav>
@@ -96,7 +96,7 @@ export default function Navbar({ onOpenSearch }) {
             {MAIN_NAV.map((item) => {
               const active = activeSection === item.section;
               return (
-                <Link
+                <HardLink
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
@@ -105,7 +105,7 @@ export default function Navbar({ onOpenSearch }) {
                   }`}
                 >
                   {item.label}
-                </Link>
+                </HardLink>
               );
             })}
             <a

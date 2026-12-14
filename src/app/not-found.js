@@ -1,4 +1,4 @@
-import Link from "next/link";
+import HardLink from "@/components/HardLink";
 
 export default function NotFound() {
   return (
@@ -13,15 +13,15 @@ export default function NotFound() {
           with Ctrl + K.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link
+          <HardLink
             href="/examples"
             className="nb-btn nb-btn-primary px-4 py-2 text-sm"
           >
             Practical Examples
-          </Link>
-          <Link href="/" className="nb-btn nb-btn-cyan px-4 py-2 text-sm">
+          </HardLink>
+          <HardLink href="/" className="nb-btn nb-btn-cyan px-4 py-2 text-sm">
             Home
-          </Link>
+          </HardLink>
         </div>
       </div>
     </div>

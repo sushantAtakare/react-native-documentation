@@ -1,9 +1,19 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { FileCode2, BookOpen, Code2, Search, X } from "lucide-react";
 import { searchDocs } from "@/lib/search";
+
+const PAGES_BASE = "/react-native-documentation";
+
+function resolveHref(href) {
+  if (!href?.startsWith("/")) return href;
+  if (typeof window === "undefined") return href;
+  if (window.location.pathname.startsWith(PAGES_BASE)) {
+    return href.startsWith(PAGES_BASE) ? href : `${PAGES_BASE}${href}`;
+  }
+  return href;
+}
 
 const TYPE_ICON = {
   example: Code2,
@@ -20,7 +30,6 @@ const TYPE_COLOR = {
 };
 
 function SearchPanel({ onClose }) {
-  const router = useRouter();
   const inputRef = useRef(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -33,7 +42,7 @@ function SearchPanel({ onClose }) {
 
   function goTo(href) {
     onClose();
-    router.push(href);
+    window.location.assign(resolveHref(href));
   }
 
   function onInputKeyDown(event) {
