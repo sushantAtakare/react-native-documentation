@@ -5,4 +5,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"api-reference/service-architecture","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"docs","h":96,"c":"$Q2"}]]
-0:{"b":"I0K7gRxqN9o2aC_YlV1rE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"VhM3ODgR-FoaIk2EP6Lfq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
